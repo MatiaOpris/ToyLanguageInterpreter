@@ -14,6 +14,13 @@ public class ListOutput<T> implements MyIList<T> {
     }
 
     @Override
+    public List<T> getContent() {
+        synchronized (this.outputList) {
+            return new ArrayList<>(this.outputList);
+        }
+    }
+
+    @Override
     public String toString() {
         if (outputList.isEmpty()) {
             return "Output: empty\n";

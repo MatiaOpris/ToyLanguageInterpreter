@@ -52,6 +52,25 @@ public class Controller implements IController {
         repository.setProgramStates(getAllProgramStates());
     }
 
+    @Override
+    public void oneStepForGui() {
+        if (this.executor == null || this.executor.isShutdown()) {
+            this.executor = Executors.newFixedThreadPool(5);
+        }
+        List<ProgramState> runningProgramStates = removeCompletedProgramStates(getAllProgramStates());
+        if (runningProgramStates.isEmpty()) {
+            this.executor.shutdownNow();
+            return;
+        }
+        IHeapTable commonHeapTable = getAllProgramStates().getFirst().heapTable();
+        Map<Integer, IValue> garbageCollectedHeap = garbageCollector(this.getAllSymbolTableValues(), commonHeapTable.getContent());
+        commonHeapTable.setContent(garbageCollectedHeap);
+        oneStepForAllPrograms(runningProgramStates);
+        if (removeCompletedProgramStates(getAllProgramStates()).isEmpty()) {
+            this.executor.shutdownNow();
+        }
+    }
+
 
     @Override
     public void toggleDisplayFlag() {

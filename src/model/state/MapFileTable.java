@@ -3,7 +3,9 @@ import model.exception.CloseNonOpenedFileError;
 
 import java.io.BufferedReader;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class MapFileTable implements IFileTable {
@@ -32,6 +34,11 @@ public class MapFileTable implements IFileTable {
         catch(Exception e){
             throw new CloseNonOpenedFileError("Error closing file: " + variableName);
         }
+    }
+
+    @Override
+    public Set<String> getContent() {
+        return new HashSet<>(fileTable.keySet());
     }
 
     @Override

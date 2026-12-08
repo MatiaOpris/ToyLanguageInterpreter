@@ -5,7 +5,6 @@ import model.state.ProgramState;
 import model.statement.IStatement;
 import model.value.IValue;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
@@ -16,6 +15,7 @@ public interface IController {
     void addProgramState(ProgramState programState);
     List<ProgramState> getAllProgramStates();
     void allSteps() throws IOException;
+    void oneStepForGui();
     void toggleDisplayFlag();
     Set<Integer> getAddressFromValues(Collection<IValue> symbolTableValues);
     Map<Integer,IValue> garbageCollector(Collection<IValue> symbolTableValues, Map<Integer, IValue> heap);
